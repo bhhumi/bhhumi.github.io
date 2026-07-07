@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bhumi Agarwal — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0F3460;
+    --navy-light: #16213E;
+    --coral: #E8603C;
+    --gold: #F5A623;
+    --cream: #FAFAF7;
+    --white: #FFFFFF;
+    --grey: #6B7280;
+    --grey-light: #F3F4F6;
+    --text: #1A1A2E;
+    --border: #E5E7EB;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--grey);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 80px 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,96,60,0.15) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+  }
+
+  .hero-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    margin: 20px 0 40px;
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 48px;
+  }
+
+  .hero-tag {
+    padding: 6px 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover { background: #d4522f; transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 80px; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: var(--coral);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--grey);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* WRITING SECTION */
+  .writing { background: var(--cream); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card:hover {
+    box-shadow: 0 20px 60px rgba(15,52,96,0.12);
+    transform: translateY(-4px);
+  }
+
+  .card-accent {
+    height: 4px;
+    background: var(--coral);
+  }
+
+  .card-accent.gold { background: var(--gold); }
+  .card-accent.navy { background: var(--navy); }
+
+  .card-body { padding: 28px; }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    background: rgba(232,96,60,0.08);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+
+  .card-tag.gold-tag { color: var(--gold); background: rgba(245,166,35,0.1); }
+  .card-tag.navy-tag { color: var(--navy); background: rgba(15,52,96,0.08); }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--coral);
+    text-decoration: none;
+  }
+
+  .card-link::after { content: '→'; }
+
+  /* ACADEMIC SECTION */
+  .academic { background: var(--navy); }
+  .academic .section-title { color: var(--white); }
+  .academic .section-desc { color: rgba(255,255,255,0.55); }
+
+  .academic .card {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .academic .card:hover {
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .academic .card-title { color: var(--white); }
+  .academic .card-desc { color: rgba(255,255,255,0.5); }
+
+  /* DESIGN SECTION */
+  .design { background: var(--grey-light); }
+
+  .design-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .design-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .design-card:hover {
+    box-shadow: 0 20px 60px rgba(15,52,96,0.12);
+    transform: translateY(-4px);
+  }
+
+  .design-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .design-info {
+    padding: 18px 20px;
+  }
+
+  .design-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .design-meta {
+    font-size: 12px;
+    color: var(--grey);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--coral);
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .about-strip-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .about-strip-text p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  .btn-white {
+    padding: 14px 32px;
+    background: var(--white);
+    color: var(--coral);
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s;
+    flex-shrink: 0;
+  }
+
+  .btn-white:hover { transform: translateY(-1px); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--navy-light);
+    padding: 100px 80px;
+    text-align: center;
+  }
+
+  .contact .section-label { justify-content: center; }
+  .contact .section-label::before { display: none; }
+  .contact .section-title { color: var(--white); margin: 0 auto 12px; }
+  .contact .section-desc { color: rgba(255,255,255,0.5); margin: 0 auto 48px; text-align: center; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    padding: 14px 28px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .contact-link:hover { border-color: var(--coral); background: rgba(232,96,60,0.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-light);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p { font-size: 13px; color: rgba(255,255,255,0.25); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 80px;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 32px 0;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 80px; }
+    .hero-scroll { left: 24px; }
+    section { padding: 72px 24px; }
+    .about-strip { padding: 48px 24px; }
+    .contact { padding: 72px 24px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .design-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Bhumi Agarwal</span>
+  <ul class="nav-links">
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#academic">Academic</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Content & Academic Portfolio</div>
+    <h1>Bhumi<br/><em>Agarwal</em></h1>
+    <p class="hero-sub">B.Tech Computer Engineering graduate creating content that educates, engages, and inspires — from classroom worksheets to social media campaigns.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Content Writing</span>
+      <span class="hero-tag">Academic Content</span>
+      <span class="hero-tag">Social Media</span>
+      <span class="hero-tag">EdTech</span>
+      <span class="hero-tag">Curriculum Design</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:agarwalbhumi910@gmail.com" class="btn-outline">✉ agarwalbhumi910@gmail.com</a>
+      <a href="tel:8209953023" class="btn-outline">📞 8209953023</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- WRITING -->
+<section class="writing" id="writing">
+  <div class="section-label">Writing Portfolio</div>
+  <h2 class="section-title">Words that actually land.</h2>
+  <p class="section-desc">Blog posts and opinion articles written in a human, conversational tone — built for EdTech audiences and young professionals.</p>
+
+  <div class="cards-grid">
+    <a href="https://drive.google.com/file/d/11wONvbuvH3ALiWGE5LwocsARTz6K2HAj/preview" target="_blank" class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <span class="card-tag">Blog Post</span>
+        <h3 class="card-title">You Do Not Need Your Entire Career Figured Out at 22</h3>
+        <p class="card-desc">A honest, relatable blog for recent graduates dealing with post-college uncertainty and career pressure — written to feel like advice from a friend, not a life coach.</p>
+        <span class="card-link">Read article</span>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/11wONvbuvH3ALiWGE5LwocsARTz6K2HAj/preview" target="_blank" class="card">
+      <div class="card-accent gold"></div>
+      <div class="card-body">
+        <span class="card-tag gold-tag">Blog Post</span>
+        <h3 class="card-title">How to Build Better Habits When Motivation Does Not Last</h3>
+        <p class="card-desc">A practical, grounded piece on why motivation fails and what actually builds consistency — written without the usual self-help clichés, with real, usable advice.</p>
+        <span class="card-link" style="color:var(--gold);">Read article</span>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1GsC1B-tQo8rov7r0SEAKQTRW_cBJexGh/preview" target="_blank" class="card">
+      <div class="card-accent navy"></div>
+      <div class="card-body">
+        <span class="card-tag navy-tag">Opinion Article</span>
+        <h3 class="card-title">Living in Many Timelines at Once</h3>
+        <p class="card-desc">An opinion piece on India's parallel realities — how technology, gender equality, and social progress coexist with their opposites in the same country, at the same time.</p>
+        <span class="card-link" style="color:var(--navy);">Read article</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ACADEMIC -->
+<section class="academic" id="academic">
+  <div class="section-label">Academic Content</div>
+  <h2 class="section-title">Built for the classroom.</h2>
+  <p class="section-desc">Curriculum-aligned worksheets and lesson plans designed with real pedagogical thinking — not just content, but how students actually learn.</p>
+
+  <div class="cards-grid">
+    <a href="https://drive.google.com/file/d/1O6t6Gx3VLHPCPn-uGp68c8AEi_TcBgTd/preview" target="_blank" class="card">
+      <div class="card-accent" style="background:var(--gold);"></div>
+      <div class="card-body">
+        <span class="card-tag gold-tag">Class 8 · Mathematics</span>
+        <h3 class="card-title" style="color:var(--white);">Worksheet: Rational Numbers</h3>
+        <p class="card-desc">A structured practice worksheet covering definitions, four operations, and real-world word problems on rational numbers — with a complete answer key.</p>
+        <span class="card-link" style="color:var(--gold);">View worksheet</span>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1smLyQUnF-Rg4ZXc3h4Lt-jDA2BIzyshW/preview" target="_blank" class="card">
+      <div class="card-accent" style="background:var(--coral);"></div>
+      <div class="card-body">
+        <span class="card-tag" style="color:var(--coral);background:rgba(232,96,60,0.12);">Class 4 · Mathematics</span>
+        <h3 class="card-title" style="color:var(--white);">Lesson Plan: Introduction to Fractions</h3>
+        <p class="card-desc">A 40-minute introductory lesson on fractions for Class 4, using everyday examples, a hands-on folding activity, and oral assessment — designed for zero prior knowledge.</p>
+        <span class="card-link">View lesson plan</span>
+      </div>
+    </a>
+
+    <a href="https://docs.google.com/presentation/d/154seJT4Lp_29WdgTJF5dBDGD4eWaxCB7/preview" target="_blank" class="card">
+      <div class="card-accent" style="background:#6C63FF;"></div>
+      <div class="card-body">
+        <span class="card-tag" style="color:#6C63FF;background:rgba(108,99,255,0.1);">Class 9 · Science</span>
+        <h3 class="card-title" style="color:var(--white);">Presentation: Force and Laws of Motion</h3>
+        <p class="card-desc">An educational slide deck on Newton's Laws of Motion — covering core concepts, real-world examples, and visual explanations for Class 9 students.</p>
+        <span class="card-link" style="color:#6C63FF;">View presentation</span>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1lgeJyOcbmQPyh8VwzD7AHcBTZl0x2ziy/preview" target="_blank" class="card">
+      <div class="card-accent" style="background:#10B981;"></div>
+      <div class="card-body">
+        <span class="card-tag" style="color:#10B981;background:rgba(16,185,129,0.1);">Class 9 · Mathematics</span>
+        <h3 class="card-title" style="color:var(--white);">Worksheet: Linear Equations in Two Variables</h3>
+        <p class="card-desc">A structured practice worksheet on linear equations — covering concepts, problem-solving methods, and applied questions for Class 9 students.</p>
+        <span class="card-link" style="color:#10B981;">View worksheet</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Subjects Covered</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Grade Levels</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Content Formats</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Blogs Written</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-strip-text">
+    <h2>Why EdTech?</h2>
+    <p>Education is where content actually matters. Every worksheet, every lesson plan, every social media post reaches a student at the exact moment they need it. That's the kind of work worth doing.</p>
+  </div>
+  <a href="mailto:agarwalbhumi910@gmail.com" class="btn-white">Let's work together</a>
+</div>
+
+<!-- DESIGN -->
+<section class="design" id="design">
+  <div class="section-label">Social Media & Design</div>
+  <h2 class="section-title">Content that stops the scroll.</h2>
+  <p class="section-desc">A social media campaign and event poster designed for EdTech and student audiences — combining strong copy with clean visual design.</p>
+
+  <div class="design-grid">
+    <a href="https://drive.google.com/file/d/176gUFWFUie7UTg7hY-0EzMYoYxaDF9XN/preview" target="_blank" class="design-card" style="text-decoration:none;">
+      <div class="design-img" style="background:linear-gradient(135deg,#1B2A4A 0%,#2A3F6A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+        <div style="font-size:36px;">⭐</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#FFD166;text-align:center;padding:0 16px;">You don't have to study for 6 hours.</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;">StudySpark</div>
+      </div>
+      <div class="design-info">
+        <div class="design-title">StudySpark — Motivational Post</div>
+        <div class="design-meta">Social Media Design · Instagram · 1080×1080</div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1sB5gKPymK8I679MkBzoO4SS8S1BqrR1g/preview" target="_blank" class="design-card" style="text-decoration:none;">
+      <div class="design-img" style="background:linear-gradient(135deg,#FDF0E6 0%,#F5CBA5 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+        <div style="font-size:36px;">🌟</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#5C3317;text-align:center;padding:0 16px;">This week you showed up.</div>
+        <div style="font-size:18px;font-weight:700;color:#C8601A;">That counts.</div>
+        <div style="font-size:13px;color:#B07040;margin-top:4px;">StudySpark</div>
+      </div>
+      <div class="design-info">
+        <div class="design-title">StudySpark — Weekend Wind Down</div>
+        <div class="design-meta">Social Media Design · Instagram · 1080×1080</div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1s7ZtKVWJPu_WgH_G2divZz5TPdDWkyFW/preview" target="_blank" class="design-card" style="text-decoration:none;">
+      <div class="design-img" style="background:linear-gradient(135deg,#0F2A5E 0%,#1A3A7A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:#FFFFFF;letter-spacing:2px;">SKILL</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:#F5A623;letter-spacing:2px;">SPRINT</div>
+        <div style="font-size:22px;font-weight:900;color:#FFFFFF;">2026</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:1px;margin-top:4px;">RESUME & INTERVIEW WORKSHOP</div>
+        <div style="margin-top:8px;padding:6px 14px;background:#F5A623;border-radius:20px;font-size:10px;font-weight:700;color:#0F2A5E;">FREE ENTRY</div>
+      </div>
+      <div class="design-info">
+        <div class="design-title">SkillSprint 2026 — Workshop Poster</div>
+        <div class="design-meta">Event Poster · GU Digital Media Team</div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1wFRWRm3lPSjPsQuoXvGKzQyxVGxJzgIS/preview" target="_blank" class="design-card" style="text-decoration:none;">
+      <div class="design-img" style="background:linear-gradient(180deg,#050510 0%,#1A0A2A 50%,#050510 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:3px;">GANDHINAGAR UNIVERSITY</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:42px;color:#FFFFFF;letter-spacing:2px;line-height:1;">JASBA</div>
+        <div style="font-size:22px;font-weight:900;color:#C9A84C;">2024</div>
+        <div style="width:60px;height:1px;background:#C9A84C;margin:4px 0;"></div>
+        <div style="font-size:13px;color:#FFFFFF;font-weight:700;letter-spacing:1px;">SALIM–SULAIMAN</div>
+        <div style="font-size:10px;color:#C9A84C;letter-spacing:2px;">LIVE IN CONCERT</div>
+      </div>
+      <div class="design-info">
+        <div class="design-title">JASBA 2024 — Salim Sulaiman Concert</div>
+        <div class="design-meta">Event Poster · Gandhinagar University</div>
+      </div>
+    </a>
+  </div>
+
+  <div style="margin-top:40px; padding:28px 32px; background:var(--white); border:1px solid var(--border); border-radius:12px; border-left:4px solid var(--coral);">
+    <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral);margin-bottom:10px;">Campaign Sample</div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);margin-bottom:8px;">StudySpark — Small Steps, Stronger Scores</h3>
+    <p style="font-size:14px;color:var(--grey);line-height:1.65;max-width:640px;">A complete one-week Instagram campaign for a fictional EdTech brand — including campaign brief, five post concepts, captions, reel script, carousel outline, content calendar, and two visual designs.</p>
+    <a href="https://drive.google.com/file/d/1y2H5G3MsxACFQgCly2OolgNOjDiQ3CEW/preview" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:600;color:var(--coral);text-decoration:none;">View full campaign →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Let's build something together.</h2>
+  <p class="section-desc">Open to content writing, academic content, curriculum design, and social media roles — especially in EdTech.</p>
+
+  <div class="contact-links">
+    <a href="mailto:agarwalbhumi910@gmail.com" class="contact-link">
+      <span>✉</span> agarwalbhumi910@gmail.com
+    </a>
+    <a href="tel:8209953023" class="contact-link">
+      <span>📞</span> 8209953023
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Bhumi Agarwal. B.Tech Computer Engineering · Content & Academic Portfolio.</p>
+  <p>Built for EdTech roles.</p>
+</footer>
+
+</body>
+</html>
