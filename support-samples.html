@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhumi Agarwal — Support Writing Samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7F8;
+    --ink:#16232A;
+    --ink-soft:#4A5A63;
+    --card:#FFFFFF;
+    --line:#E1E7E9;
+    --accent:#0F6B66;
+    --accent-soft:#E6F1EF;
+    --resolved-bg:#EFEAF6;
+    --resolved-text:#5B3FA0;
+    --chat-agent:#EAF4F3;
+    --chat-customer:#F0F2F4;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px 100px;}
+
+  /* HERO */
+  header{
+    padding:64px 24px 40px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF 0%,var(--bg) 100%);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:4px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,5vw,40px);
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  header p.sub{
+    color:var(--ink-soft);
+    font-size:16px;
+    max-width:520px;
+    margin:0;
+  }
+  .queue-strip{
+    display:flex;
+    gap:10px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .queue-pill{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    background:#fff;
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:20px;
+  }
+
+  /* TICKET CARD */
+  .ticket{
+    margin-top:40px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .ticket-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 22px;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .ticket-id{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .badge-row{display:flex;gap:8px;align-items:center;}
+  .channel-badge{
+    font-family:var(--mono);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    padding:3px 9px;
+    border-radius:4px;
+    background:var(--accent-soft);
+    color:var(--accent);
+  }
+  .status-badge{
+    font-family:var(--mono);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    padding:3px 9px;
+    border-radius:4px;
+    background:var(--resolved-bg);
+    color:var(--resolved-text);
+  }
+  .scenario{
+    padding:16px 22px 4px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .scenario b{color:var(--ink);}
+
+  /* EMAIL STYLE */
+  .email-body{padding:18px 22px 24px;}
+  .email-meta{
+    font-size:13px;
+    color:var(--ink-soft);
+    border-bottom:1px dashed var(--line);
+    padding-bottom:12px;
+    margin-bottom:16px;
+  }
+  .email-meta div{margin-bottom:2px;}
+  .email-meta span.label{font-family:var(--mono);color:#859299;margin-right:6px;}
+  .email-subject{font-weight:600;color:var(--ink);font-size:15px;}
+  .customer-quote{
+    background:#FBFAF7;
+    border-left:3px solid #D9C9A3;
+    padding:12px 14px;
+    font-size:14px;
+    color:#5b5346;
+    margin-bottom:18px;
+    border-radius:0 6px 6px 0;
+  }
+  .reply p{margin:0 0 14px;font-size:14.5px;}
+  .reply ol{padding-left:20px;font-size:14.5px;}
+  .reply li{margin-bottom:8px;}
+  .signoff{font-size:14.5px;margin-top:6px;}
+
+  /* CHAT STYLE */
+  .chat-body{padding:20px 22px 24px;}
+  .bubble-row{display:flex;margin-bottom:10px;}
+  .bubble-row.agent{justify-content:flex-end;}
+  .bubble{
+    max-width:78%;
+    padding:10px 14px;
+    border-radius:12px;
+    font-size:14px;
+  }
+  .bubble-row.customer .bubble{
+    background:var(--chat-customer);
+    border-bottom-left-radius:4px;
+  }
+  .bubble-row.agent .bubble{
+    background:var(--chat-agent);
+    border-bottom-right-radius:4px;
+  }
+  .who{
+    display:block;
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:#8592a0;
+    margin-bottom:4px;
+  }
+
+  /* WHY THIS WORKS */
+  .why{
+    margin:0;
+    padding:14px 22px;
+    background:#FAFBF9;
+    border-top:1px solid var(--line);
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .why b{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--accent);
+    display:block;
+    margin-bottom:4px;
+  }
+
+  footer{
+    max-width:760px;
+    margin:60px auto 0;
+    padding:24px 24px 0;
+    border-top:1px solid var(--line);
+    color:var(--ink-soft);
+    font-size:13.5px;
+  }
+  footer a{color:var(--accent);}
+
+  @media (max-width:520px){
+    header{padding:44px 20px 30px;}
+    .ticket-head{padding:14px 16px;}
+    .email-body,.chat-body,.scenario,.why{padding-left:16px;padding-right:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="padding:0;">
+    <span class="eyebrow">Support Writing Portfolio · Practice Scenarios</span>
+    <h1>Bhumi Agarwal</h1>
+    <p class="sub">I'm new to customer/technical support and don't have professional experience in this field yet. To show how I'd approach real situations, I wrote these four practice scenarios myself — covering technical troubleshooting, billing disputes, and frustrated customers across email and live chat.</p>
+    <div class="queue-strip">
+      <span class="queue-pill">2 email</span>
+      <span class="queue-pill">2 chat</span>
+      <span class="queue-pill">self-authored practice</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- TICKET 1 -->
+  <div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-id">TICKET #48213-A</span>
+      <div class="badge-row">
+        <span class="channel-badge">Email</span>
+        <span class="status-badge">Practice Scenario</span>
+      </div>
+    </div>
+    <div class="scenario"><b>Scenario:</b> A SaaS user is locked out after a password reset and needs access within the hour for a client meeting.</div>
+    <div class="email-body">
+      <div class="email-meta">
+        <div><span class="label">FROM</span>Customer</div>
+        <div class="email-subject">Can't log into my account after resetting password</div>
+      </div>
+      <div class="customer-quote">
+        "I reset my password like the app told me to, but now it just says 'invalid credentials' every time. I've tried three times already. I need to access my files for a client meeting in an hour. Please help ASAP."
+      </div>
+      <div class="email-meta">
+        <div><span class="label">REPLY</span>Re: Can't log into my account — Let's get this fixed</div>
+      </div>
+      <div class="reply">
+        <p>Hi [Customer Name],<br>I completely understand the pressure of needing this sorted before your meeting — let's get you back in right away.</p>
+        <p>A few quick things to try, in order:</p>
+        <ol>
+          <li><b>Clear the login page cache</b> — close all app tabs and try again from a fresh one; an old session can conflict with the new password.</li>
+          <li><b>Check for autofill</b> — browsers sometimes fill in your old saved password. Try typing the new one manually.</li>
+          <li><b>Confirm the reset completed</b> — look for a "password successfully changed" email. If it's missing, the reset may not have gone through.</li>
+        </ol>
+        <p>If none of these work, reply here or use the chat icon and I'll manually verify your account and send a fresh reset link within minutes — no queue.</p>
+        <p class="signoff">Best,<br>Bhumi Agarwal — Technical Support</p>
+      </div>
+    </div>
+    <p class="why"><b>My approach</b>Acknowledges urgency without over-apologizing, gives self-serve steps first, and offers a clear fast-track escalation with a specific next action.</p>
+  </div>
+
+  <!-- TICKET 2 -->
+  <div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-id">TICKET #48213-B</span>
+      <div class="badge-row">
+        <span class="channel-badge">Email</span>
+        <span class="status-badge">Practice Scenario</span>
+      </div>
+    </div>
+    <div class="scenario"><b>Scenario:</b> A customer was billed twice for one order due to a payment gateway error and wants an immediate refund.</div>
+    <div class="email-body">
+      <div class="email-meta">
+        <div><span class="label">FROM</span>Customer</div>
+        <div class="email-subject">Charged twice for the same order!!</div>
+      </div>
+      <div class="customer-quote">
+        "I just checked my bank statement and I was charged ₹2,499 TWICE for order #48213. I only ordered one item. I want my money back immediately, this is unacceptable."
+      </div>
+      <div class="email-meta">
+        <div><span class="label">REPLY</span>Re: Charged twice for order #48213 — Refund initiated</div>
+      </div>
+      <div class="reply">
+        <p>Hi [Customer Name],<br>Thank you for flagging this — I'm sorry for the stress of seeing a duplicate charge, that's a fair thing to be upset about.</p>
+        <p>I checked order #48213: due to a payment gateway retry error on our end, the transaction was processed twice. This wasn't something on your part.</p>
+        <p>Here's what happens next: I've initiated a refund of ₹2,499, which typically reflects in <b>5–7 business days</b>. You'll get a confirmation email within 24 hours, and your original order ships as scheduled.</p>
+        <p>I'll keep this ticket open until the refund reflects — if it doesn't within 7 days, reply here and I'll escalate directly with our payments team.</p>
+        <p class="signoff">Best,<br>Bhumi Agarwal — Customer Support</p>
+      </div>
+    </div>
+    <p class="why"><b>My approach</b>Validates frustration without being defensive, takes clear ownership of the error, gives a concrete timeline, and commits to following up.</p>
+  </div>
+
+  <!-- TICKET 3 -->
+  <div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-id">TICKET #48876</span>
+      <div class="badge-row">
+        <span class="channel-badge">Chat</span>
+        <span class="status-badge">Practice Scenario</span>
+      </div>
+    </div>
+    <div class="scenario"><b>Scenario:</b> An order is delayed with no tracking movement, and the customer mentions this has happened before.</div>
+    <div class="chat-body">
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>where is my order??? it was supposed to arrive 3 days ago and tracking hasn't updated at all</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>I can see why that's worrying, especially with no tracking movement — let me pull up your order right now. Could you share your order number?</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>48876</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Order #48876 is currently held at the regional sorting facility due to a courier delay — that's why tracking hasn't updated.</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>so what does that mean, is it lost?</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Not lost — it's scanned and physically at the facility, just behind schedule. It should move within 24–48 hours and I'll make sure you don't have to keep guessing.</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>this is the second time this has happened with your delivery partner honestly</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>That's frustrating, and you shouldn't have to deal with this twice. I'm flagging this order for priority handling and I'll personally check tomorrow and message you directly — even if there's nothing new yet.</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>ok, appreciate that</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Of course. If it doesn't move by tomorrow evening, I'll process a partial shipping refund without you needing to ask again. Anything else I can help with?</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>no thats all, thanks</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Anytime! I'll be in touch tomorrow either way. Have a good day!</div></div>
+    </div>
+    <p class="why"><b>My approach</b>Doesn't get defensive when the customer references a repeat issue, proactively offers a resolution before being asked, and commits to a specific follow-up time.</p>
+  </div>
+
+  <!-- TICKET 4 -->
+  <div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-id">TICKET #91042</span>
+      <div class="badge-row">
+        <span class="channel-badge">Chat</span>
+        <span class="status-badge">Practice Scenario</span>
+      </div>
+    </div>
+    <div class="scenario"><b>Scenario:</b> A dashboard export feature silently fails with no error message shown.</div>
+    <div class="chat-body">
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>hi, the export to PDF button on my dashboard isn't doing anything when I click it</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Let's get that sorted. When you click Export to PDF, does anything happen at all — like a loading spinner — or is it completely unresponsive?</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>nothing happens, no spinner no error, just nothing</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>That usually points to a browser pop-up blocker silently blocking the download. Could you check for a small blocked pop-up icon in your address bar?</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>oh yeah there is one, let me check</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>yep that was it, it worked after allowing it. thank you!</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Glad that fixed it! Tip: allow pop-ups for our site permanently in your browser settings so this doesn't happen again. Want me to walk you through that too?</div></div>
+      <div class="bubble-row customer"><div class="bubble"><span class="who">Customer</span>no I'm good, thanks again!</div></div>
+      <div class="bubble-row agent"><div class="bubble"><span class="who">Agent</span>Anytime! Have a great rest of your day.</div></div>
+    </div>
+    <p class="why"><b>My approach</b>Asks one targeted diagnostic question instead of a generic checklist, resolves the issue in three exchanges, and adds a proactive tip to prevent recurrence.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>I'm early in my support career and wrote these scenarios myself to practice and demonstrate my communication style — they aren't transcripts of real customer interactions or past job experience.<br>
+  Contact: agarwalbhumi910@gmail.com &nbsp;·&nbsp; +91 8209953023</p>
+</footer>
+
+</body>
+</html>
